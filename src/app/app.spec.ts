@@ -26,4 +26,16 @@ describe('App', () => {
     const app = fixture.componentInstance;
     expect((app as any).title()).toBe('Mis Tareas - Jersson Vera');
   });
+
+  it('Debe agregar una nueva tarea correctamente', () => {
+    const fixture = TestBed.createComponent(App);
+    const app = fixture.componentInstance as any;
+
+    const cantidadInicial = app.tareas.length;
+    app.nuevaTarea = 'Tarea de prueba';
+    app.agregarTarea();
+
+    expect(app.tareas.length).toBe(cantidadInicial + 1);
+    expect(app.tareas[app.tareas.length - 1].descripcion).toBe('Tarea de prueba');
+  });
 });
