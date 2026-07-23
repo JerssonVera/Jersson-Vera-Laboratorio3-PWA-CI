@@ -1,0 +1,23 @@
+body {
+  background-color: #f4f6f9;
+}
+
+.card {
+  border-radius: 12px;
+  border: none;
+}
+
+.card-header {
+  background-color: #198754;
+  color: white;
+  border-radius: 12px 12px 0 0 !important;
+}
+
+.list-group-item span {
+  transition: color 0.2s ease;
+}
+
+.tarea-completada span {
+  text-decoration: line-through;
+  color: #6c757d;
+}

@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+
+      <div class="card shadow">
+        <!-- Card Header: información general -->
+        <div class="card-header">
+          <h4 class="mb-0">{{ title() }}</h4>
+          <small>Laboratorio PWA - Programación Integrativa de Componentes Web</small>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+
+          <!-- Estado de la conexión -->
+          <div class="mb-3">
+            <span>Estado de conexión:</span>
+            @if (online) {
+              <span class="badge bg-success">En línea</span>
+            } @else {
+              <span class="badge bg-danger">Sin conexión</span>
+            }
+          </div>
+
+          <!-- Campo y botón para ingresar una nueva tarea -->
+          <div class="input-group mb-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Nueva tarea..."
+              [(ngModel)]="nuevaTarea"
+              (keyup.enter)="agregarTarea()"
+            />
+            <button class="btn btn-success" type="button" (click)="agregarTarea()">
+              Agregar
+            </button>
+          </div>
+
+          <!-- Lista de tareas -->
+          <ul class="list-group">
+            @for (tarea of tareas; track tarea.id) {
+              <li
+                class="list-group-item d-flex justify-content-between align-items-center"
+                [class.tarea-completada]="tarea.completada"
+              >
+                <span (click)="cambiarEstado(tarea)" style="cursor: pointer;">
+                  {{ tarea.descripcion }}
+                </span>
+                <button class="btn btn-sm btn-outline-danger" (click)="eliminarTarea(tarea)">
+                  Eliminar
+                </button>
+              </li>
+            }
+          </ul>
+
+        </div>
+
+        <!-- Card Footer: información del laboratorio -->
+        <div class="card-footer text-center">
+          <small>Práctica N°5 - NRC 30510 - ESPE</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
